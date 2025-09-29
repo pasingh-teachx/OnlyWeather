@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Weather App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌤️ Simple Weather App</h1>
+            <p>Get current weather information for any city (defaults to Boston, MA)</p>
+        </header>
+
+        <main>
+            <form id="weatherForm" class="search-form">
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="cityInput"
+                        placeholder="Enter city name (defaults to Boston, MA)"
+                        required
+                    >
+                    <button type="submit" id="searchBtn">Get Weather</button>
+                </div>
+            </form>
+
+            <div id="loading" class="loading" style="display: none;">
+                <p>Loading weather data...</p>
+            </div>
+
+            <div id="error" class="error" style="display: none;">
+                <p>City not found. Please try again.</p>
+            </div>
+
+            <div id="weatherResult" class="weather-result" style="display: none;">
+                <div class="weather-header">
+                    <h2 id="cityName">City Name</h2>
+                    <p id="lastUpdated">Last updated: <span id="updateTime"></span></p>
+                </div>
+
+                <div class="weather-info">
+                    <div class="current-weather">
+                        <div class="temperature">
+                            <span id="currentTemp">25°C</span>
+                        </div>
+                        <div class="weather-description">
+                            <span id="weatherDesc">Partly Cloudy</span>
+                        </div>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="label">Feels like:</span>
+                            <span id="feelsLike">27°C</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Humidity:</span>
+                            <span id="humidity">65%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Wind:</span>
+                            <span id="windSpeed">12 km/h</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Pressure:</span>
+                            <span id="pressure">1013 hPa</span>
+                        </div>
+                    </div>
+
+                    <div class="air-quality-section">
+                        <h3>🌬️ Air Quality Index</h3>
+                        <div id="aqiContainer" class="aqi-container">
+                            <div id="aqiLoading" class="aqi-loading" style="display: none;">
+                                <p>Loading air quality data...</p>
+                            </div>
+                            <div id="aqiError" class="aqi-error" style="display: none;">
+                                <p>Air quality data unavailable</p>
+                            </div>
+                            <div id="aqiData" class="aqi-data" style="display: none;">
+                                <div class="aqi-main">
+                                    <div class="aqi-value">
+                                        <span id="aqiValue">-</span>
+                                        <span class="aqi-unit">AQI</span>
+                                    </div>
+                                    <div class="aqi-description">
+                                        <span id="aqiDescription">Unknown</span>
+                                    </div>
+                                </div>
+                                <div class="aqi-details">
+                                    <div class="aqi-detail-item">
+                                        <span class="aqi-label">PM2.5:</span>
+                                        <span id="pm25Value">-</span>
+                                        <span class="aqi-unit-small">μg/m³</span>
+                                    </div>
+                                    <div class="aqi-detail-item">
+                                        <span class="aqi-label">PM10:</span>
+                                        <span id="pm10Value">-</span>
+                                        <span class="aqi-unit-small">μg/m³</span>
+                                    </div>
+                                    <div class="aqi-detail-item">
+                                        <span class="aqi-label">O3:</span>
+                                        <span id="ozoneValue">-</span>
+                                        <span class="aqi-unit-small">μg/m³</span>
+                                    </div>
+                                    <div class="aqi-detail-item">
+                                        <span class="aqi-label">NO2:</span>
+                                        <span id="no2Value">-</span>
+                                        <span class="aqi-unit-small">μg/m³</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="temperature-forecast-section">
+                        <h3>🌡️ Temperature Forecast</h3>
+                        <div id="forecastContainer" class="forecast-container">
+                            <div id="forecastLoading" class="forecast-loading" style="display: none;">
+                                <p>Loading forecast data...</p>
+                            </div>
+                            <div id="forecastError" class="forecast-error" style="display: none;">
+                                <p>Forecast data unavailable</p>
+                            </div>
+                            <div id="forecastData" class="forecast-data" style="display: none;">
+                                <div class="today-forecast">
+                                    <h4>Today</h4>
+                                    <div class="temp-range">
+                                        <span id="todayMinTemp">-</span>°C - <span id="todayMaxTemp">-</span>°C
+                                    </div>
+                                    <div class="avg-temp">
+                                        Average: <span id="todayAvgTemp">-</span>°C
+                                    </div>
+                                </div>
+
+                                <div class="daily-forecast">
+                                    <h4>3-Day Forecast</h4>
+                                    <div id="forecastDays" class="forecast-days">
+                                        <!-- Forecast days will be inserted here by JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by wttr.in - No API key required!</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
